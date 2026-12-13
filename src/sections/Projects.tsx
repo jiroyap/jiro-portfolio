@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { projects } from '../data/portfolio'
 import type { Project } from '../data/portfolio'
 import ProjectModal from '../components/ProjectModal'
+import { usePortfolio } from '../context/PortfolioContext'
 
 // Match the reveal rhythm used across the rest of the site.
 const sectionEase: [number, number, number, number] = [0.76, 0, 0.24, 1]
@@ -12,6 +12,7 @@ function highlightLabel(value: string) {
 }
 
 export default function Projects() {
+  const { projects } = usePortfolio()
   const sectionRef = useRef<HTMLElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
   const dragStart = useRef<number | null>(null)
@@ -194,27 +195,29 @@ export default function Projects() {
             </motion.div>
           </div>
 
+          <button className="depth-carousel__arrow projects-carousel-arrow projects-carousel-arrow--prev" type="button" aria-label="Previous project" onClick={() => goTo(active - 1)}>←</button>
+          <button className="depth-carousel__arrow projects-carousel-arrow projects-carousel-arrow--next" type="button" aria-label="Next project" onClick={() => goTo(active + 1)}>→</button>
+
         </motion.div>
 
-        {/* ── Project position slider ── */}
+        {/* ── Project navigation ── */}
         <motion.div
-          className="projects-slider-control"
+          className="depth-carousel__dots projects-carousel-dots"
           initial={{ opacity: 0, y: 10 }}
           animate={entranceStage >= 3 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.5, delay: 0.2, ease: sectionEase }}
+          aria-label="Project slides"
         >
-          <span>{String(active + 1).padStart(2, '0')}</span>
-          <input
-            type="range"
-            min="0"
-            max={projects.length - 1}
-            step="1"
-            value={active}
-            onChange={(event) => goTo(Number(event.target.value))}
-            aria-label="Select project"
-            style={{ '--project-slider-progress': `${projects.length > 1 ? (active / (projects.length - 1)) * 100 : 0}%` } as React.CSSProperties}
-          />
-          <span>{String(projects.length).padStart(2, '0')}</span>
+          {projects.map((project, index) => (
+            <button
+              key={project.id}
+              type="button"
+              className={`depth-carousel__dot${active === index ? ' is-active' : ''}`}
+              aria-label={`Show ${project.title}`}
+              aria-pressed={active === index}
+              onClick={() => goTo(index)}
+            />
+          ))}
         </motion.div>
       </div>
 

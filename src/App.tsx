@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import CustomCursor from './components/CustomCursor'
 import Loader from './components/Loader'
 import Navbar from './components/Navbar'
 import Marquee from './components/Marquee'
@@ -10,6 +9,7 @@ import Certifications from './sections/Certifications'
 import Contact from './sections/Contact'
 import Footer from './components/Footer'
 import AnimatedSection from './components/AnimatedSection'
+import { PortfolioProvider } from './context/PortfolioContext'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -31,10 +31,10 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen" style={{ background: '#1a0005', cursor: 'none' }}>
-      <CustomCursor />
-      <Loader isLoading={loading} />
-      <div
+    <PortfolioProvider>
+      <div className="min-h-screen" style={{ background: '#1a0005' }}>
+        <Loader isLoading={loading} />
+        <div
         className="w-full"
         style={{
           opacity: loading ? 0 : 1,
@@ -49,12 +49,13 @@ export default function App() {
           <AnimatedSection delay={0.04}><Marquee /></AnimatedSection>
           <Projects />
           <AnimatedSection delay={0.04}><Marquee /></AnimatedSection>
-          <AnimatedSection delay={0.06}><Certifications /></AnimatedSection>
+          <Certifications />
           <AnimatedSection delay={0.04}><Marquee /></AnimatedSection>
           <AnimatedSection delay={0.06}><Contact /></AnimatedSection>
         </main>
-        <Footer />
+          <Footer />
+        </div>
       </div>
-    </div>
+    </PortfolioProvider>
   )
 }

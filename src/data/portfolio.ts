@@ -7,7 +7,7 @@ export const personalInfo = {
   status: 'Open to Internship Opportunities',
   email: 'mjjiroyap@gmail.com',
   phone: '+639453724162',
-  linkedin: 'https://linkedin.com/in/jiroyap',
+  linkedin: 'https://www.linkedin.com/in/jiro-yap-4a1244394/',
   github: 'https://github.com/jiroyap',
   about: `I'm Jiro Yap, a fourth-year Computer Science student at Adamson University. I enjoy exploring how technology can solve everyday problems and improve existing processes.
 

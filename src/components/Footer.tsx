@@ -1,4 +1,4 @@
-import { personalInfo } from '../data/portfolio'
+import { usePortfolio } from '../context/PortfolioContext'
 
 const GithubIcon = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
@@ -12,6 +12,7 @@ const LinkedinIcon = () => (
 )
 
 export default function Footer() {
+  const { personalInfo } = usePortfolio()
   const year = new Date().getFullYear()
 
   return (
@@ -36,7 +37,7 @@ export default function Footer() {
               fontWeight: 400,
             }}
           >
-            Jiro Yap
+            {personalInfo.name}
           </p>
           <p
             style={{
@@ -100,7 +101,7 @@ export default function Footer() {
             fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
           }}
         >
-          © {year} Jiro Yap
+          © {year} {personalInfo.name}
         </p>
       </div>
     </footer>

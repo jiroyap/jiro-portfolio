@@ -1,16 +1,34 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { usePortfolio } from '../context/PortfolioContext'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
-const focusAreas = [
-  'Systems Analysis', 'IT Project Management', 'QA & Testing', 'Cloud & Infrastructure',
-  'Machine Learning / TFLite', 'Python', 'Kotlin', 'PHP/MySQL', 'Git',
-]
+function Typewriter({ text, active, delay = 0.55, speed = 55 }: { text: string; active: boolean; delay?: number; speed?: number }) {
+  const [displayed, setDisplayed] = useState('')
+  const [started, setStarted] = useState(false)
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    if (!active) { setDisplayed(''); setStarted(false); setDone(false); return }
+    const timer = window.setTimeout(() => setStarted(true), delay * 1000)
+    return () => window.clearTimeout(timer)
+  }, [active, delay])
+
+  useEffect(() => {
+    if (!started) return
+    if (displayed.length >= text.length) { setDone(true); return }
+    const timer = window.setTimeout(() => setDisplayed(text.slice(0, displayed.length + 1)), speed)
+    return () => window.clearTimeout(timer)
+  }, [displayed, started, text, speed])
+
+  return <em>{displayed}{!done && <motion.span aria-hidden="true" animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} style={{ display: 'inline-block', width: '2px', height: '0.8em', marginLeft: '0.08em', verticalAlign: '-0.04em', background: '#7A121D' }} />}</em>
+}
 
 export default function About() {
   const ref = useRef<HTMLElement>(null)
   const isInView = useInView(ref, { once: false, amount: 0.16, margin: '0px 0px -8% 0px' })
+  const { aboutHeading, aboutAccentHeading, aboutText, focusAreas, portraitUrl } = usePortfolio()
 
   return (
     <section id="about" ref={ref} className="about-editorial">
@@ -29,7 +47,7 @@ export default function About() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
             transition={{ duration: 0.78, delay: 0.08, ease }}
           >
-            Built to scale.<br /><em>Led to deliver.</em>
+            {aboutHeading}<br /><Typewriter text={aboutAccentHeading} active={isInView} />
           </motion.h2>
 
           <div className="about-editorial-narrative">
@@ -38,7 +56,7 @@ export default function About() {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.65, delay: 0.2, ease }}
             >
-              Hey! I&apos;m Jiro—a fourth-year Computer Science student based in Cavite with a strong interest in cloud infrastructure, cybersecurity, and IT project management. Most of my days are spent learning how to build secure, scalable systems and keeping technical projects moving smoothly from idea to deployment. When I step away from the screen, you&apos;ll usually find me at the gym or lost into a good book.
+              {aboutText}
             </motion.p>
           </div>
 
@@ -62,7 +80,7 @@ export default function About() {
           transition={{ duration: 0.85, delay: 0.24, ease }}
         >
           <div className="about-editorial-photo-wrap">
-            <img src="/card-front.png" alt="Jiro Yap" />
+            <img src={portraitUrl} alt="Jiro Yap" />
             <span className="about-editorial-photo-label">JY · 2026</span>
           </div>
         </motion.div>

@@ -1,16 +1,18 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { usePortfolio } from '../context/PortfolioContext'
 
 const ease: [number, number, number, number] = [0.76, 0, 0.24, 1]
 
 const navLinks = [
-  { label: 'Hero', href: '#home' },
+  { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
+  const { personalInfo } = usePortfolio()
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -56,28 +58,30 @@ export default function Navbar() {
           onClick={e => { e.preventDefault(); goto('#home') }}
           className="flex items-center gap-2"
         >
-          {/* X mark */}
-          <span style={{
-            fontSize: '14px', color: '#F5F0EB',
-            fontWeight: 700, fontFamily: 'Inter, sans-serif',
-            lineHeight: 1,
-          }}>✕</span>
           <span style={{
             fontSize: '11px', letterSpacing: '0.25em',
             textTransform: 'uppercase', color: '#F5F0EB',
             fontFamily: 'Inter, sans-serif', fontWeight: 700,
           }}>
-            JIRO YAP
+          {personalInfo.name}
           </span>
         </a>
 
         {/* ── Desktop nav — center ── */}
-        <nav className="hidden lg:flex items-center gap-9">
+        <motion.nav
+          className="hidden lg:flex items-center gap-9"
+          initial="hidden"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.075, delayChildren: 1.85 } } }}
+        >
           {navLinks.map(link => (
-            <a
+            <motion.a
               key={link.href}
               href={link.href}
               onClick={e => { e.preventDefault(); goto(link.href) }}
+              variants={{ hidden: { opacity: 0, y: -8 }, show: { opacity: 1, y: 0 } }}
+              transition={{ duration: 0.45, ease }}
+              whileHover={{ y: -2 }}
               style={{
                 fontSize: '10px', letterSpacing: '0.15em',
                 textTransform: 'uppercase', fontWeight: 500,
@@ -90,9 +94,9 @@ export default function Navbar() {
               className="hover:text-white transition-colors duration-300"
             >
               {link.label}
-            </a>
+            </motion.a>
           ))}
-        </nav>
+        </motion.nav>
 
         {/* ── Right — arrow circle + pill button ── */}
         <div className="hidden lg:flex items-center gap-3">

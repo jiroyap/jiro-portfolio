@@ -1,20 +1,62 @@
-import { useRef } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import SpecularButton from '../components/SpecularButton'
+import { usePortfolio } from '../context/PortfolioContext'
 
 const ease: [number, number, number, number] = [0.76, 0, 0.24, 1]
 
-const socials = [
-  { label: 'LI', href: 'https://linkedin.com/in/jiroyap' },
-  { label: 'GH', href: 'https://github.com/jiroyap' },
-  { label: 'FB', href: '#' },
-  { label: 'IG', href: '#' },
-]
+// ── Typewriter component ─────────────────────────────────────────
+function Typewriter({
+  text, delay = 0, speed = 40, style,
+}: {
+  text: string; delay?: number; speed?: number; style?: React.CSSProperties
+}) {
+  const [displayed, setDisplayed] = useState('')
+  const [started, setStarted] = useState(false)
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setStarted(true), delay * 1000)
+    return () => window.clearTimeout(t)
+  }, [delay])
+
+  useEffect(() => {
+    if (!started) return
+    if (displayed.length >= text.length) { setDone(true); return }
+    const t = window.setTimeout(() => {
+      setDisplayed(text.slice(0, displayed.length + 1))
+    }, speed)
+    return () => window.clearTimeout(t)
+  }, [started, displayed, text, speed])
+
+  return (
+    <span style={style}>
+      {displayed}
+      {!done && (
+        <motion.span
+          aria-hidden="true"
+          animate={{ opacity: [1, 1, 0, 0] }}
+          transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
+          style={{
+            display: 'inline-block', width: '1px', height: '0.9em',
+            marginLeft: '2px', verticalAlign: '-0.12em',
+            background: 'currentColor',
+          }}
+        />
+      )}
+    </span>
+  )
+}
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
   const frameY = useTransform(scrollYProgress, [0, 1], ['0%', '8%'])
+  const { personalInfo, heroText } = usePortfolio()
+  const socials = [
+    { label: 'LI', href: personalInfo.linkedin }, { label: 'GH', href: personalInfo.github },
+    { label: 'FB', href: personalInfo.facebook }, { label: 'IG', href: personalInfo.instagram },
+  ]
 
   const goto = (href: string) => {
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
@@ -72,7 +114,7 @@ export default function Hero() {
         <div style={{ height: '90px', flexShrink: 0 }} />
 
         {/* ── CENTER — two columns, vertically centered ── */}
-        <div className="flex-1 flex items-center px-16 md:px-20 lg:px-28">
+        <div className="flex-1 flex items-center px-6 sm:px-10 md:px-20 lg:px-28">
           <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
             {/* ── LEFT — animated circle ── */}
@@ -133,11 +175,11 @@ export default function Hero() {
                       <path id="textRing" d="M 250,250 m -195,0 a 195,195 0 1,1 390,0 a 195,195 0 1,1 -390,0" />
                     </defs>
                     <text style={{
-                      fontSize: '11px', fill: 'rgba(245,240,235,1)',
-                      letterSpacing: '3px', fontFamily: 'Inter, sans-serif', fontWeight: 500,
+                      fontSize: '9.5px', fill: 'rgba(245,240,235,1)',
+                      letterSpacing: '2px', fontFamily: 'Inter, sans-serif', fontWeight: 500,
                     }}>
                       <textPath href="#textRing">
-                        JIRO YAP · ADAMSON UNIVERSITY · PHILIPPINES ·
+                        JIRO YAP · ADAMSON UNIVERSITY · PHILIPPINES · JIRO YAP · ADAMSON UNIVERSITY · PHILIPPINES · JIRO YAP · ADAMSON UNIVERSITY · PHILIPPINES · JIRO YAP · ADAMSON UNIVERSITY · PHILIPPINES · JIRO YAP · ADAMSON UNIVERSITY · PHILIPPINES ·
                       </textPath>
                     </text>
                   </svg>
@@ -234,7 +276,7 @@ export default function Hero() {
 
               {/* Name */}
               {['© JIRO', 'YAP.'].map((word, i) => (
-                <div key={word} className="overflow-hidden">
+                <div key={word} className="overflow-hidden" style={i === 0 ? { paddingBottom: '0.12em' } : undefined}>
                   <motion.div
                     initial={{ y: '110%' }}
                     animate={{ y: 0 }}
@@ -268,27 +310,20 @@ export default function Hero() {
                 }}
               />
 
-              {/* Description */}
-              <div className="overflow-hidden mb-8">
-                <motion.p
-                  initial={{ y: '100%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.7, delay: 2.1, ease }}
+              {/* Description — typewriter */}
+              <div className="mb-8" style={{ minHeight: '52px' }}>
+                <Typewriter
+                  text={heroText}
+                  delay={2.2}
+                  speed={38}
                   style={{
                     fontSize: '12px', lineHeight: 1.9,
                     color: '#F5F0EB',
                     fontFamily: 'Inter, sans-serif',
                     maxWidth: '300px',
+                    display: 'block',
                   }}
-                >
-                  Building systems. Solving problems.<br />
-                  Creating impact. Philippines.<motion.span
-                    aria-hidden="true"
-                    animate={{ opacity: [1, 1, 0, 0] }}
-                    transition={{ duration: 0.9, delay: 2.8, repeat: Infinity, ease: 'linear' }}
-                    style={{ display: 'inline-block', width: '1px', height: '0.95em', marginLeft: '4px', verticalAlign: '-0.14em', background: '#F5F0EB' }}
-                  />
-                </motion.p>
+                />
               </div>
 
               {/* Buttons */}
@@ -296,7 +331,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 2.3, ease }}
-                className="flex items-center gap-3"
+                className="hero-actions flex flex-wrap items-center gap-3"
               >
                 <SpecularButton
                   size="md"
@@ -318,6 +353,32 @@ export default function Hero() {
                 >
                   View My Work
                 </SpecularButton>
+
+                {/* Download CV — white pill button */}
+                <a
+                  href={personalInfo.cvUrl}
+                  download
+                  className="inline-flex items-center gap-2 rounded-full transition-all duration-300"
+                  style={{
+                    padding: '0.72rem 1.6rem',
+                    background: '#F5F0EB',
+                    color: '#2a0a0a',
+                    fontSize: '11px',
+                    fontFamily: 'Inter, sans-serif',
+                    fontWeight: 600,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap',
+                  }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff' }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#F5F0EB' }}
+                >
+                  Download CV
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                    <path d="M5.5 1v7M2 5.5l3.5 3.5L9 5.5M1 10h9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </a>
                 <button
                   onClick={() => goto('#about')}
                   className="flex items-center justify-center rounded-full border transition-all duration-300"

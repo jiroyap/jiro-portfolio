@@ -1,13 +1,25 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import DepthCarousel from '../components/DepthCarousel'
-import { certifications } from '../data/portfolio'
+import { usePortfolio } from '../context/PortfolioContext'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 export default function Certifications() {
   const ref = useRef<HTMLElement>(null)
   const isInView = useInView(ref, { once: false, amount: 0.14, margin: '0px 0px -8% 0px' })
+  const { certifications } = usePortfolio()
+  const [entranceKey, setEntranceKey] = useState(0)
+  const [entranceStage, setEntranceStage] = useState(0)
+
+  useEffect(() => {
+    if (!isInView) { setEntranceStage(0); return }
+    setEntranceKey(key => key + 1)
+    setEntranceStage(1)
+    const headerTimer = window.setTimeout(() => setEntranceStage(2), 350)
+    const cardsTimer = window.setTimeout(() => setEntranceStage(3), 700)
+    return () => { window.clearTimeout(headerTimer); window.clearTimeout(cardsTimer) }
+  }, [isInView])
 
   const items = useMemo(() => certifications.map((cert, index) => ({
     label: cert.title,
@@ -28,15 +40,31 @@ export default function Certifications() {
         </div>
       </article>
     ),
-  })), [])
+  })), [certifications])
 
   return (
     <section id="certifications" ref={ref} className="certifications-showcase">
       <div className="certifications-showcase-inner">
+        <motion.div
+          key={`watermark-${entranceKey}`}
+          className="certifications-watermark"
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 1.08, x: '-50%', filter: 'blur(0px)' }}
+          animate={
+            entranceStage >= 1
+              ? { opacity: entranceStage >= 3 ? 0.055 : 0.16, scale: 1, x: '-50%', filter: entranceStage >= 3 ? 'blur(8px)' : 'blur(0px)' }
+              : { opacity: 0, scale: 1.08, x: '-50%', filter: 'blur(0px)' }
+          }
+          transition={{ duration: 0.85, ease }}
+        >
+          LEARNING
+        </motion.div>
+
         <motion.header
+          key={`header-${entranceKey}`}
           className="certifications-showcase-header"
           initial={{ opacity: 0, y: 26 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
+          animate={entranceStage >= 2 ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
           transition={{ duration: 0.72, ease }}
         >
           <div>
@@ -47,15 +75,14 @@ export default function Certifications() {
         </motion.header>
 
         <motion.div
+          key={`carousel-${entranceKey}`}
           className="certifications-carousel-wrap"
           initial={{ opacity: 0, y: 34, filter: 'blur(8px)' }}
-          animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 34, filter: 'blur(8px)' }}
+          animate={entranceStage >= 3 ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 34, filter: 'blur(8px)' }}
           transition={{ duration: 0.86, delay: 0.13, ease }}
         >
           <DepthCarousel items={items} cardWidth={340} cardHeight={390} depth={170} spread={96} tilt={18} visibleCards={4} loop showControls showIndicators />
         </motion.div>
-
-        <p className="certifications-showcase-hint">Drag, swipe, or use the controls to browse credentials.</p>
       </div>
     </section>
   )
