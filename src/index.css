@@ -97,7 +97,7 @@ body {
   left: 0;
   width: 0;
   height: 1px;
-  background: #F5F0EB;
+  background: #FFFFFF;
   transition: width 0.3s ease;
 }
 .nav-link:hover::after,
@@ -151,11 +151,9 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-  will-change: transform;
+@keyframes marquee-slow {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .marquee-track:hover {
@@ -607,7 +605,7 @@ body {
 
 @media (max-width: 420px) {
   .hero-actions { gap: 0.65rem; }
-  .hero-actions > a { padding: 0.68rem 1rem !important; font-size: 9px !important; }
+  .hero-actions > a { padding: 0.68rem 1rem !important; font-size: 11px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -816,11 +814,12 @@ body {
 .project-detail-footer p { margin: 0; color: rgba(23, 23, 23, 0.68); font-family: Georgia, serif; font-size: 13px; line-height: 1.7; }
 .project-detail-action { grid-column: 1 / -1; padding-top: 0.4rem; }
 .project-detail-action a, .project-detail-action em { color: #7a121d; font-family: Inter, sans-serif; font-size: 10px; font-style: normal; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.project-detail-action a { display: inline-flex; align-items: center; gap: 0.35rem; }
 
 /* Certifications */
 .certifications-showcase { position: relative; overflow: hidden; min-height: 100svh; padding: clamp(4.5rem, 8vw, 7rem) 0 3.6rem; background: #a01c1c; color: #f5f4f0; }
 .certifications-showcase-inner { position: relative; width: min(1152px, calc(100% - 4rem)); margin: 0 auto; }
-.certifications-watermark { position: absolute; z-index: 0; top: 50%; left: 50%; width: 100%; color: #f5f4f0; font-family: Inter, sans-serif; font-size: clamp(9rem, 24vw, 24rem); font-weight: 800; letter-spacing: -0.14em; line-height: 0.72; pointer-events: none; text-align: center; white-space: nowrap; }
+.certifications-watermark { position: absolute; z-index: 0; top: 50%; left: 50%; width: 130vw; margin-left: -65vw; color: #f5f4f0; font-family: Inter, sans-serif; font-size: clamp(9rem, 24vw, 24rem); font-weight: 800; letter-spacing: -0.14em; line-height: 0.72; pointer-events: none; text-align: center; white-space: nowrap; }
 .certifications-showcase-header { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding-bottom: 1.45rem; border-bottom: 1px solid rgba(245, 244, 240, 0.25); }
 .certifications-showcase-header span, .certificate-carousel-topline, .certificate-carousel-footer { font-family: Inter, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.18em; line-height: 1.35; text-transform: uppercase; }
 .certifications-showcase-header span { color: rgba(245, 244, 240, 0.64); }

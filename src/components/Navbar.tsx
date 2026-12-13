@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { usePortfolio } from '../context/PortfolioContext'
 
 const ease: [number, number, number, number] = [0.76, 0, 0.24, 1]
 
@@ -12,7 +11,6 @@ const navLinks = [
 ]
 
 export default function Navbar() {
-  const { personalInfo } = usePortfolio()
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -23,12 +21,14 @@ export default function Navbar() {
       const sections = navLinks.map(l => l.href.replace('#', ''))
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i])
-        if (el && window.scrollY >= el.offsetTop - 140) {
+        if (el && el.getBoundingClientRect().top <= 140) {
           setActiveSection(sections[i])
-          break
+          return
         }
       }
+      setActiveSection(sections[0])
     }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -44,29 +44,15 @@ export default function Navbar() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 1.6, ease }}
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-10 md:px-16 lg:px-20 py-5"
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-end lg:justify-center px-10 md:px-16 lg:px-20 py-5"
         style={{
           background: scrolled ? 'rgba(80,8,18,0.96)' : 'transparent',
           backdropFilter: scrolled ? 'blur(24px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(245,240,235,0.07)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.1)' : 'none',
           transition: 'all 0.4s ease',
+          willChange: 'opacity, transform',
         }}
       >
-        {/* ── Logo — like "✕ PROTFIX" in reference ── */}
-        <a
-          href="#home"
-          onClick={e => { e.preventDefault(); goto('#home') }}
-          className="flex items-center gap-2"
-        >
-          <span style={{
-            fontSize: '11px', letterSpacing: '0.25em',
-            textTransform: 'uppercase', color: '#F5F0EB',
-            fontFamily: 'Inter, sans-serif', fontWeight: 700,
-          }}>
-          {personalInfo.name}
-          </span>
-        </a>
-
         {/* ── Desktop nav — center ── */}
         <motion.nav
           className="hidden lg:flex items-center gap-9"
@@ -74,55 +60,30 @@ export default function Navbar() {
           animate="show"
           variants={{ show: { transition: { staggerChildren: 0.075, delayChildren: 1.85 } } }}
         >
-          {navLinks.map(link => (
-            <motion.a
-              key={link.href}
-              href={link.href}
-              onClick={e => { e.preventDefault(); goto(link.href) }}
-              variants={{ hidden: { opacity: 0, y: -8 }, show: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.45, ease }}
-              whileHover={{ y: -2 }}
-              style={{
-                fontSize: '10px', letterSpacing: '0.15em',
-                textTransform: 'uppercase', fontWeight: 500,
-                fontFamily: 'Inter, sans-serif',
-                color: activeSection === link.href.replace('#', '')
-                  ? '#F5F0EB'
-                  : 'rgba(245,240,235,0.45)',
-                transition: 'color 0.3s ease',
-              }}
-              className="hover:text-white transition-colors duration-300"
-            >
-              {link.label}
-            </motion.a>
-          ))}
+          {navLinks.map(link => {
+            const isActive = activeSection === link.href.replace('#', '')
+            return (
+              <motion.a
+                key={link.href}
+                href={link.href}
+                onClick={e => { e.preventDefault(); goto(link.href) }}
+                variants={{ hidden: { opacity: 0, y: -8 }, show: { opacity: 1, y: 0 } }}
+                transition={{ duration: 0.45, ease }}
+                whileHover={{ y: -2 }}
+                style={{
+                  fontSize: '12px', letterSpacing: '0.16em',
+                  textTransform: 'uppercase', fontWeight: 500,
+                  fontFamily: 'Inter, sans-serif',
+                  color: '#FFFFFF',
+                  transition: 'color 0.3s ease',
+                }}
+                className={`nav-link text-white transition-colors duration-300${isActive ? ' active' : ''}`}
+              >
+                {link.label}
+              </motion.a>
+            )
+          })}
         </motion.nav>
-
-        {/* ── Right — arrow circle + pill button ── */}
-        <div className="hidden lg:flex items-center gap-3">
-          {/* Arrow circle */}
-          <div
-            className="flex items-center justify-center rounded-full border"
-            style={{
-              width: '36px', height: '36px',
-              borderColor: 'rgba(245,240,235,0.3)',
-              color: 'rgba(245,240,235,0.6)',
-            }}
-          >
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-          {/* Pill button */}
-          <a
-            href="#projects"
-            onClick={e => { e.preventDefault(); goto('#projects') }}
-            className="pill-btn"
-            style={{ padding: '0.55rem 1.4rem', fontSize: '10px', letterSpacing: '0.12em' }}
-          >
-            View My Work
-          </a>
-        </div>
 
         {/* Mobile hamburger */}
         <button
@@ -133,7 +94,7 @@ export default function Navbar() {
           {[0, 1, 2].map(i => (
             <span key={i} className="block h-px transition-all duration-300" style={{
               width: i === 1 ? '12px' : '20px',
-              background: '#F5F0EB',
+              background: '#FFFFFF',
               transform: menuOpen
                 ? i === 0 ? 'rotate(45deg) translate(3px,3px)'
                   : i === 2 ? 'rotate(-45deg) translate(3px,-3px)' : 'none'
@@ -165,7 +126,7 @@ export default function Navbar() {
                 onClick={e => { e.preventDefault(); goto(link.href) }}
                 style={{
                   fontSize: '2.5rem', fontWeight: 700,
-                  letterSpacing: '-0.02em', color: '#F5F0EB',
+                  letterSpacing: '-0.02em', color: '#FFFFFF',
                   fontFamily: 'Georgia, serif',
                 }}
               >

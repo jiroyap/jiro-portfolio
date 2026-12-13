@@ -23,12 +23,20 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 export default function DepthCarousel({ items, cardWidth = 340, cardHeight = 430, depth = 180, spread = 84, tilt = 18, visibleCards = 3, loop = true, showControls = true, showIndicators = true, onSelect }: DepthCarouselProps) {
   const [active, setActive] = useState(0)
   const [dragging, setDragging] = useState(false)
-  const [resolvedCardWidth, setResolvedCardWidth] = useState(() => typeof window === 'undefined' ? cardWidth : Math.min(cardWidth, window.innerWidth - 32))
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640)
+  const [resolvedCardWidth, setResolvedCardWidth] = useState(() => {
+    if (typeof window === 'undefined') return cardWidth
+    return window.innerWidth < 640 ? Math.min(cardWidth, window.innerWidth - 48) : Math.min(cardWidth, window.innerWidth - 32)
+  })
   const startX = useRef(0)
   const count = items.length
 
   useEffect(() => {
-    const resize = () => setResolvedCardWidth(Math.min(cardWidth, window.innerWidth - 32))
+    const resize = () => {
+      const mobile = window.innerWidth < 640
+      setIsMobile(mobile)
+      setResolvedCardWidth(mobile ? Math.min(cardWidth, window.innerWidth - 48) : Math.min(cardWidth, window.innerWidth - 32))
+    }
     resize()
     window.addEventListener('resize', resize)
     return () => window.removeEventListener('resize', resize)
@@ -76,17 +84,28 @@ export default function DepthCarousel({ items, cardWidth = 340, cardHeight = 430
             if (offset > count / 2) offset -= count
           }
           const distance = Math.abs(offset)
-          const isVisible = distance <= visibleCards
+          const isActive = offset === 0
           const behind = Math.max(0, offset)
+
+          // On mobile: only show active card, push others fully off-screen
+          const xPos = isMobile
+            ? isActive ? 0 : offset > 0 ? resolvedCardWidth * 2 : -resolvedCardWidth * 2
+            : offset * spread
+
+          const zPos = isMobile ? 0 : -offset * depth
+          const rotY = isMobile ? 0 : offset > 0 ? tilt : 0
+          const cardOpacity = isMobile ? (isActive ? 1 : 0) : (distance <= visibleCards ? Math.max(0, 1 - Math.max(0, -offset)) : 0)
+          const cardFilter = isMobile ? 'none' : `brightness(${Math.max(0.58, 1 - behind * 0.12)}) blur(${Math.min(5, behind * 1.5)}px)`
+
           return (
             <motion.article
               key={item.label}
               className="depth-carousel__card"
-              animate={{ x: offset * spread, z: -offset * depth, rotateY: offset > 0 ? tilt : 0, opacity: isVisible ? Math.max(0, 1 - Math.max(0, -offset)) : 0, filter: `brightness(${Math.max(0.58, 1 - behind * 0.12)}) blur(${Math.min(5, behind * 1.5)}px)`, scale: offset === 0 ? 1 : 0.97 }}
+              animate={{ x: xPos, z: zPos, rotateY: rotY, opacity: cardOpacity, filter: cardFilter, scale: isActive ? 1 : 0.97 }}
               transition={{ type: 'spring', stiffness: 240, damping: 26, mass: 0.8 }}
-              style={{ zIndex: 100 - Math.round(distance), width: resolvedCardWidth, height: cardHeight, marginLeft: -resolvedCardWidth / 2, marginTop: -cardHeight / 2, pointerEvents: offset === 0 ? 'auto' : 'none' }}
+              style={{ zIndex: isActive ? 100 : 100 - Math.round(distance), width: resolvedCardWidth, height: cardHeight, marginLeft: -resolvedCardWidth / 2, marginTop: -cardHeight / 2, pointerEvents: isActive ? 'auto' : 'none' }}
               aria-label={item.label}
-              aria-hidden={active !== index}
+              aria-hidden={!isActive}
               onClick={() => goTo(index)}
               data-cursor-hover
             >

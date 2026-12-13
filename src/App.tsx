@@ -38,19 +38,20 @@ export default function App() {
         className="w-full"
         style={{
           opacity: loading ? 0 : 1,
-          transition: 'opacity 0.4s ease',
+          visibility: loading ? 'hidden' : 'visible',
+          transition: 'opacity 0.5s ease 0.3s',
         }}
       >
         <Navbar />
         <main className="w-full">
           <AnimatedSection><Hero /></AnimatedSection>
-          <AnimatedSection delay={0.04}><Marquee /></AnimatedSection>
+          <Marquee />
           <AnimatedSection delay={0.06}><About /></AnimatedSection>
-          <AnimatedSection delay={0.04}><Marquee /></AnimatedSection>
+          <Marquee />
           <Projects />
-          <AnimatedSection delay={0.04}><Marquee /></AnimatedSection>
+          <Marquee />
           <Certifications />
-          <AnimatedSection delay={0.04}><Marquee /></AnimatedSection>
+          <Marquee />
           <AnimatedSection delay={0.06}><Contact /></AnimatedSection>
         </main>
           <Footer />

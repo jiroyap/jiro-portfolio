@@ -11,6 +11,17 @@ export default function Certifications() {
   const { certifications } = usePortfolio()
   const [entranceKey, setEntranceKey] = useState(0)
   const [entranceStage, setEntranceStage] = useState(0)
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640)
+  const [screenWidth, setScreenWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 375)
+
+  useEffect(() => {
+    const onResize = () => {
+      setIsMobile(window.innerWidth < 640)
+      setScreenWidth(window.innerWidth)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useEffect(() => {
     if (!isInView) { setEntranceStage(0); return }
@@ -49,11 +60,11 @@ export default function Certifications() {
           key={`watermark-${entranceKey}`}
           className="certifications-watermark"
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 1.08, x: '-50%', filter: 'blur(0px)' }}
+          initial={{ opacity: 0, filter: 'blur(0px)' }}
           animate={
             entranceStage >= 1
-              ? { opacity: entranceStage >= 3 ? 0.055 : 0.16, scale: 1, x: '-50%', filter: entranceStage >= 3 ? 'blur(8px)' : 'blur(0px)' }
-              : { opacity: 0, scale: 1.08, x: '-50%', filter: 'blur(0px)' }
+              ? { opacity: entranceStage >= 3 ? 0.055 : 0.16, filter: entranceStage >= 3 ? 'blur(8px)' : 'blur(0px)' }
+              : { opacity: 0, filter: 'blur(0px)' }
           }
           transition={{ duration: 0.85, ease }}
         >
@@ -81,7 +92,7 @@ export default function Certifications() {
           animate={entranceStage >= 3 ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 34, filter: 'blur(8px)' }}
           transition={{ duration: 0.86, delay: 0.13, ease }}
         >
-          <DepthCarousel items={items} cardWidth={340} cardHeight={390} depth={170} spread={96} tilt={18} visibleCards={4} loop showControls showIndicators />
+          <DepthCarousel items={items} cardWidth={340} cardHeight={390} depth={isMobile ? 0 : 170} spread={isMobile ? 0 : 96} tilt={isMobile ? 0 : 18} visibleCards={isMobile ? 1 : 4} loop showControls showIndicators />
         </motion.div>
       </div>
     </section>

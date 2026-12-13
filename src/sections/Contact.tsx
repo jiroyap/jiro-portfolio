@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import ArrowUpRightIcon from '../components/ArrowUpRightIcon'
 import { usePortfolio } from '../context/PortfolioContext'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -65,7 +66,7 @@ export default function Contact() {
                 >
                   <span>{link.label}</span>
                   <strong>{link.value}</strong>
-                  <i aria-hidden="true">↗</i>
+                  <i aria-hidden="true"><ArrowUpRightIcon /></i>
                 </motion.a>
               ))}
             </div>
@@ -94,7 +95,7 @@ export default function Contact() {
                 <span>Your message</span>
                 <textarea required name="message" value={form.message} onChange={onChange} rows={4} placeholder="Tell me about the opportunity or project." />
               </label>
-              {sent ? <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="contact-editorial-success">Message ready — thank you.</motion.p> : <button type="submit" data-cursor-hover>Send message <b>↗</b></button>}
+              {sent ? <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="contact-editorial-success">Message ready — thank you.</motion.p> : <button type="submit" data-cursor-hover>Send message <b><ArrowUpRightIcon /></b></button>}
             </form>
           </motion.div>
         </div>

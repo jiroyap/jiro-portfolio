@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import ArrowUpRightIcon from '../components/ArrowUpRightIcon'
 import { usePortfolio } from '../context/PortfolioContext'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -69,7 +70,7 @@ export default function About() {
             <div className="about-editorial-pills">
               {focusAreas.map((area) => <span key={area}>{area}</span>)}
             </div>
-            <a href="#contact" className="about-editorial-cta" data-cursor-hover>Get in Touch <b>↗</b></a>
+            <a href="#contact" className="about-editorial-cta" data-cursor-hover>Get in Touch <b><ArrowUpRightIcon /></b></a>
           </motion.div>
         </div>
 

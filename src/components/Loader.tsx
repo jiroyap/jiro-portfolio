@@ -12,12 +12,12 @@ export default function Loader({ isLoading }: Props) {
           className="fixed inset-0 z-[9999] flex items-center justify-center"
           style={{ background: '#6B0F1A' }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease }}
+          transition={{ duration: 0.4, ease }}
         >
           <motion.div
             className="text-center"
             exit={{ y: -20, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.4, ease }}
           >
             {/* Logo mark */}
             <motion.div
@@ -51,6 +51,7 @@ export default function Loader({ isLoading }: Props) {
                 initial={{ width: 0 }}
                 animate={{ width: '100%' }}
                 transition={{ duration: 1.3, ease }}
+                exit={{ opacity: 0 }}
               />
             </div>
           </motion.div>

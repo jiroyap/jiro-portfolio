@@ -32,7 +32,7 @@ function Typewriter({
   return (
     <span style={style}>
       {displayed}
-      {!done && (
+      {!done && started && (
         <motion.span
           aria-hidden="true"
           animate={{ opacity: [1, 1, 0, 0] }}
@@ -97,7 +97,7 @@ export default function Hero() {
             transition={{ delay: 2.2 + i * 0.08, ease }}
             className="transition-colors duration-300 hover:text-[#C41E3A]"
             style={{
-              fontSize: '8px', letterSpacing: '0.2em',
+              fontSize: '11px', letterSpacing: '0.2em',
               textTransform: 'uppercase', color: '#F5F0EB',
               fontFamily: 'Inter, sans-serif', fontWeight: 600,
             }}
@@ -175,7 +175,7 @@ export default function Hero() {
                       <path id="textRing" d="M 250,250 m -195,0 a 195,195 0 1,1 390,0 a 195,195 0 1,1 -390,0" />
                     </defs>
                     <text style={{
-                      fontSize: '9.5px', fill: 'rgba(245,240,235,1)',
+                      fontSize: '10.5px', fill: 'rgba(245,240,235,1)',
                       letterSpacing: '2px', fontFamily: 'Inter, sans-serif', fontWeight: 500,
                     }}>
                       <textPath href="#textRing">
@@ -232,23 +232,6 @@ export default function Hero() {
                   />
                 </motion.div>
 
-                {/* Tick marks N/S/E/W */}
-                {[0, 90, 180, 270].map(deg => (
-                  <motion.div
-                    key={deg}
-                    style={{
-                      position: 'absolute',
-                      width: '18px', height: '1px',
-                      background: 'rgba(245,240,235,0.3)',
-                      top: '50%', left: '50%',
-                      transformOrigin: 'left center',
-                      transform: `rotate(${deg}deg) translateX(calc(170px + 2px))`,
-                    }}
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    animate={{ scaleX: 1, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 2.1, ease }}
-                  />
-                ))}
               </div>
             </motion.div>
 
@@ -265,7 +248,7 @@ export default function Hero() {
                 >
                   <span style={{ display: 'block', width: '24px', height: '1px', background: '#F5F0EB' }} />
                   <span style={{
-                    fontSize: '9px', letterSpacing: '0.3em',
+                    fontSize: '12px', letterSpacing: '0.3em',
                     textTransform: 'uppercase', color: '#F5F0EB',
                     fontFamily: 'Inter, sans-serif', fontWeight: 500,
                   }}>
@@ -285,7 +268,7 @@ export default function Hero() {
                     <h1
                       className="font-serif leading-[0.9]"
                       style={{
-                        fontSize: 'clamp(3rem, 7vw, 7.5rem)',
+                        fontSize: 'clamp(3.6rem, 8.2vw, 8.75rem)',
                         color: i === 0 ? 'rgba(245,240,235,0.35)' : '#F5F0EB',
                         fontWeight: 700,
                         letterSpacing: '-0.02em',
@@ -311,16 +294,16 @@ export default function Hero() {
               />
 
               {/* Description — typewriter */}
-              <div className="mb-8" style={{ minHeight: '52px' }}>
+              <div className="mb-8" style={{ minHeight: '64px' }}>
                 <Typewriter
                   text={heroText}
                   delay={2.2}
                   speed={38}
                   style={{
-                    fontSize: '12px', lineHeight: 1.9,
+                    fontSize: '15px', lineHeight: 1.75,
                     color: '#F5F0EB',
                     fontFamily: 'Inter, sans-serif',
-                    maxWidth: '300px',
+                    maxWidth: '420px',
                     display: 'block',
                   }}
                 />
@@ -363,7 +346,7 @@ export default function Hero() {
                     padding: '0.72rem 1.6rem',
                     background: '#F5F0EB',
                     color: '#2a0a0a',
-                    fontSize: '11px',
+                    fontSize: '13px',
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 600,
                     letterSpacing: '0.12em',
@@ -411,7 +394,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 2.6, ease }}
           className="flex items-center justify-between px-16 md:px-20 lg:px-28 py-5"
-          style={{ borderTop: '1px solid rgba(245,240,235,0.07)', flexShrink: 0 }}
+          style={{ flexShrink: 0, borderTop: '1px solid transparent', boxShadow: 'inset 0 1px 0 rgba(245,240,235,0.07)' }}
         >
           {/* Availability */}
           <div className="flex items-center gap-2.5">
@@ -422,10 +405,10 @@ export default function Hero() {
                 style={{ background: '#C41E3A' }} />
             </span>
             <span style={{
-              fontSize: '8px', letterSpacing: '0.28em', textTransform: 'uppercase',
+              fontSize: '10px', letterSpacing: '0.28em', textTransform: 'uppercase',
               color: '#F5F0EB', fontFamily: 'Inter, sans-serif', fontWeight: 600,
               background: 'rgba(196,30,58,0.25)',
-              padding: '3px 10px',
+              padding: '4px 12px',
               borderRadius: '999px',
               border: '1px solid rgba(196,30,58,0.5)',
             }}>
@@ -444,14 +427,14 @@ export default function Hero() {
               }}
             />
             <span style={{
-              fontSize: '7px', letterSpacing: '0.3em', textTransform: 'uppercase',
+              fontSize: '9px', letterSpacing: '0.3em', textTransform: 'uppercase',
               color: 'rgba(245,240,235,0.16)', fontFamily: 'Inter, sans-serif',
             }}>Scroll</span>
           </div>
 
           {/* Year label */}
           <span style={{
-            fontSize: '8px', letterSpacing: '0.28em', textTransform: 'uppercase',
+            fontSize: '10px', letterSpacing: '0.28em', textTransform: 'uppercase',
             color: 'rgba(245,240,235,0.16)', fontFamily: 'Inter, sans-serif',
           }}>
             4th Year · CS

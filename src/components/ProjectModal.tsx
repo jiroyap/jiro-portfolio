@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import ArrowUpRightIcon from './ArrowUpRightIcon'
 import type { Project } from '../data/portfolio'
 
 // Smooth deceleration curve
@@ -113,7 +114,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                 <div><span>My Contribution</span><p>{project.role}</p></div>
                 <div className="project-detail-action">
                   {project.github
-                    ? <a href={project.github} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                    ? <a href={project.github} target="_blank" rel="noopener noreferrer">View on GitHub <ArrowUpRightIcon size="1.25em" /></a>
                     : <em>Academic project · Private repository</em>}
                 </div>
               </footer>
