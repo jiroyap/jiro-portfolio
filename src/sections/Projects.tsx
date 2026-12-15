@@ -231,11 +231,11 @@ function ProjectCard({
 }: {
   project: Project; index: number; width: number; isActive: boolean; onOpen: () => void
 }) {
-  const highlights = project.features.slice(0, 4).map(highlightLabel)
+  const topHighlights = project.features.slice(0, 2).map(highlightLabel)
 
   return (
     <motion.article
-      className="project-archive-card"
+      className="project-archive-card project-archive-card--no-visual"
       style={{ width }}
       onClick={onOpen}
       role="button"
@@ -243,41 +243,45 @@ function ProjectCard({
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen() } }}
       data-project-index={index}
       data-cursor-hover
-      /* Subtle scale + opacity on inactive cards */
-      animate={{
-        opacity: isActive ? 1 : 0.9,
-        scale: isActive ? 1 : 0.97,
-        filter: 'none',
-      }}
+      animate={{ opacity: isActive ? 1 : 0.9, scale: isActive ? 1 : 0.97 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ scale: isActive ? 1.012 : 1, opacity: 1, transition: { duration: 0.2 } }}
     >
       <div className="project-archive-copy">
+        {/* Top meta */}
         <div className="project-archive-meta">
           PROJECT {String(index + 1).padStart(2, '0')} · {project.category}
         </div>
+
+        {/* Title */}
         <h3>{project.title}</h3>
         <strong>{project.subtitle}</strong>
-        <p>{project.description}</p>
-        <div className="project-archive-highlights">
-          <span>HIGHLIGHTS</span>
-          <div>
-            {highlights.map((highlight, i) => (
-              <div key={highlight}>
-                <b>{String(i + 1).padStart(2, '0')}</b>
-                <em>{highlight}</em>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      <div className="project-archive-visual">
-        {project.images[0] && <img className="project-archive-image" src={project.images[0]} alt="" />}
-        <span className="project-archive-index">{String(index + 1).padStart(2, '0')}</span>
-        <span className="project-archive-vertical">{project.category}</span>
-        <span className="project-archive-bottom">{project.tech.slice(0, 3).join(' · ')}</span>
-        {!project.images[0] && <div className="project-archive-mark">{project.category.split(/[ /]/)[0]}</div>}
+        {/* Description */}
+        <p>{project.description}</p>
+
+        {/* 2 key highlights */}
+        <div className="project-card-highlights">
+          {topHighlights.map((h, i) => (
+            <div key={h} className="project-card-highlight-row">
+              <b>{String(i + 1).padStart(2, '0')}</b>
+              <span>{h}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Tech tags */}
+        <div className="project-archive-tech-row">
+          {project.tech.slice(0, 5).map(t => <span key={t}>{t}</span>)}
+        </div>
+
+        {/* CTA */}
+        <div className="project-card-cta">
+          <span>View Full Details</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
       </div>
     </motion.article>
   )

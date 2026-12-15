@@ -19,7 +19,7 @@ export default function Footer() {
     <footer
       className="relative px-8 md:px-16 py-10"
       style={{
-        background: '#6B0F1A',
+        background: '#5D0703',
         borderTop: '1px solid rgba(245,240,235,0.12)',
       }}
     >
@@ -32,7 +32,7 @@ export default function Footer() {
               fontSize: '12px',
               letterSpacing: '0.3em',
               textTransform: 'uppercase',
-              color: '#F5F0EB',
+              color: '#EEDCC8',
               fontFamily: 'Georgia, serif',
               fontWeight: 400,
             }}
@@ -82,7 +82,7 @@ export default function Footer() {
                 color: 'rgba(245,240,235,0.35)',
                 fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = '#F5F0EB')}
+              onMouseEnter={e => (e.currentTarget.style.color = '#EEDCC8')}
               onMouseLeave={e => (e.currentTarget.style.color = 'rgba(245,240,235,0.35)')}
             >
               <s.Icon />

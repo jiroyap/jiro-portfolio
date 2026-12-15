@@ -6,6 +6,7 @@ const ease: [number, number, number, number] = [0.76, 0, 0.24, 1]
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Work', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -114,7 +115,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease }}
             className="fixed inset-0 z-40 flex flex-col justify-center items-center gap-8"
-            style={{ background: '#3d0810' }}
+            style={{ background: '#3D0200' }}
           >
             {navLinks.map((link, i) => (
               <motion.a

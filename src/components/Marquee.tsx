@@ -1,51 +1,51 @@
-import { useRef } from 'react'
-import { motion, useScroll, useVelocity, useTransform, useSpring, useAnimationFrame } from 'framer-motion'
-import { useRef as useRefBase, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useAnimationFrame } from 'framer-motion'
 
 const text = 'JIRO YAP · ADAMSON UNIVERSITY · SYSTEM DEVELOPMENT · CYBERSECURITY · PROJECT MANAGEMENT · '
+const repeated = text.repeat(3)
 
 const spanStyle: React.CSSProperties = {
   fontSize: '11px',
   letterSpacing: '0.2em',
   textTransform: 'uppercase',
-  color: '#F5F0EB',
+  color: '#EEDCC8',
   fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif",
   fontWeight: 500,
   whiteSpace: 'nowrap',
   display: 'inline-block',
-  paddingRight: '0',
+  userSelect: 'none',
 }
 
 export default function Marquee() {
   const [x, setX] = useState(0)
-  const baseSpeed = -0.4 // px per frame — lower = slower
+  const spanRef = useRef<HTMLSpanElement>(null)
 
   useAnimationFrame(() => {
     setX(prev => {
-      const trackEl = document.getElementById('marquee-inner')
-      if (!trackEl) return prev
-      const halfWidth = trackEl.scrollWidth / 2
-      const next = prev + baseSpeed
-      return next <= -halfWidth ? 0 : next
+      const spanWidth = spanRef.current?.offsetWidth
+      if (!spanWidth) return prev
+      const next = prev - 0.55
+      // Reset by exactly one span width for seamless loop
+      return next <= -spanWidth ? 0 : next
     })
   })
 
-  const repeated = text.repeat(4)
-
   return (
     <div
-      style={{ background: '#C41E3A', overflow: 'hidden', position: 'relative', padding: '1rem 0' }}
+      style={{ background: '#5D0703', overflow: 'hidden', position: 'relative', padding: '0.9rem 0' }}
       aria-hidden="true"
     >
       <div
-        id="marquee-inner"
         style={{
           display: 'flex',
           width: 'max-content',
           transform: `translateX(${x}px)`,
+          willChange: 'transform',
         }}
       >
-        <span style={spanStyle}>{repeated}</span>
+        {/* First span measured for loop reset */}
+        <span ref={spanRef} style={spanStyle}>{repeated}</span>
+        {/* Second span seamlessly continues */}
         <span style={spanStyle}>{repeated}</span>
       </div>
     </div>

@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Marquee from './components/Marquee'
 import Hero from './sections/Hero'
 import About from './sections/About'
+import Skills from './sections/Skills'
 import Projects from './sections/Projects'
 import Certifications from './sections/Certifications'
 import Contact from './sections/Contact'
@@ -32,7 +33,7 @@ export default function App() {
 
   return (
     <PortfolioProvider>
-      <div className="min-h-screen" style={{ background: '#1a0005' }}>
+      <div className="min-h-screen" style={{ background: '#3D0200' }}>
         <Loader isLoading={loading} />
         <div
         className="w-full"
@@ -47,6 +48,8 @@ export default function App() {
           <AnimatedSection><Hero /></AnimatedSection>
           <Marquee />
           <AnimatedSection delay={0.06}><About /></AnimatedSection>
+          <Marquee />
+          <Skills />
           <Marquee />
           <Projects />
           <Marquee />

@@ -67,7 +67,7 @@ export default function Hero() {
       id="home"
       ref={sectionRef}
       className="relative min-h-screen flex flex-col overflow-hidden"
-      style={{ background: '#6B0F1A' }}
+      style={{ background: '#5D0703' }}
     >
       {/* Background glow */}
       <div
@@ -95,10 +95,10 @@ export default function Hero() {
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 2.2 + i * 0.08, ease }}
-            className="transition-colors duration-300 hover:text-[#C41E3A]"
+            className="transition-colors duration-300 hover:text-[#5D0703]"
             style={{
               fontSize: '11px', letterSpacing: '0.2em',
-              textTransform: 'uppercase', color: '#F5F0EB',
+              textTransform: 'uppercase', color: '#EEDCC8',
               fontFamily: 'Inter, sans-serif', fontWeight: 600,
             }}
           >
@@ -246,10 +246,10 @@ export default function Hero() {
                   transition={{ duration: 0.7, delay: 1.7, ease }}
                   className="flex items-center gap-3"
                 >
-                  <span style={{ display: 'block', width: '24px', height: '1px', background: '#F5F0EB' }} />
+                  <span style={{ display: 'block', width: '24px', height: '1px', background: '#EEDCC8' }} />
                   <span style={{
                     fontSize: '12px', letterSpacing: '0.3em',
-                    textTransform: 'uppercase', color: '#F5F0EB',
+                    textTransform: 'uppercase', color: '#EEDCC8',
                     fontFamily: 'Inter, sans-serif', fontWeight: 500,
                   }}>
                     Adamson University
@@ -269,7 +269,7 @@ export default function Hero() {
                       className="font-serif leading-[0.9]"
                       style={{
                         fontSize: 'clamp(3.6rem, 8.2vw, 8.75rem)',
-                        color: i === 0 ? 'rgba(245,240,235,0.35)' : '#F5F0EB',
+                        color: i === 0 ? 'rgba(245,240,235,0.35)' : '#EEDCC8',
                         fontWeight: 700,
                         letterSpacing: '-0.02em',
                       }}
@@ -301,7 +301,7 @@ export default function Hero() {
                   speed={38}
                   style={{
                     fontSize: '15px', lineHeight: 1.75,
-                    color: '#F5F0EB',
+                    color: '#EEDCC8',
                     fontFamily: 'Inter, sans-serif',
                     maxWidth: '420px',
                     display: 'block',
@@ -319,11 +319,11 @@ export default function Hero() {
                 <SpecularButton
                   size="md"
                   radius={999}
-                  tint="#F5F0EB"
+                  tint="#EEDCC8"
                   tintOpacity={0.08}
-                  textColor="#F5F0EB"
-                  lineColor="#F5F0EB"
-                  baseColor="#8B1A1A"
+                  textColor="#EEDCC8"
+                  lineColor="#EEDCC8"
+                  baseColor="#5D0703"
                   intensity={1.1}
                   idleIntensity={0.35}
                   shineSize={14}
@@ -344,8 +344,8 @@ export default function Hero() {
                   className="inline-flex items-center gap-2 rounded-full transition-all duration-300"
                   style={{
                     padding: '0.72rem 1.6rem',
-                    background: '#F5F0EB',
-                    color: '#2a0a0a',
+                    background: '#EEDCC8',
+                    color: '#3D0200',
                     fontSize: '13px',
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 600,
@@ -355,7 +355,7 @@ export default function Hero() {
                     whiteSpace: 'nowrap',
                   }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff' }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#F5F0EB' }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#EEDCC8' }}
                 >
                   Download CV
                   <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
@@ -371,8 +371,8 @@ export default function Hero() {
                     color: 'rgba(245,240,235,0.5)',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = '#F5F0EB'
-                    e.currentTarget.style.color = '#F5F0EB'
+                    e.currentTarget.style.borderColor = '#EEDCC8'
+                    e.currentTarget.style.color = '#EEDCC8'
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.borderColor = 'rgba(245,240,235,0.25)'
@@ -400,13 +400,13 @@ export default function Hero() {
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-1.5 w-1.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
-                style={{ background: '#C41E3A' }} />
+                style={{ background: '#5D0703' }} />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5"
-                style={{ background: '#C41E3A' }} />
+                style={{ background: '#5D0703' }} />
             </span>
             <span style={{
               fontSize: '10px', letterSpacing: '0.28em', textTransform: 'uppercase',
-              color: '#F5F0EB', fontFamily: 'Inter, sans-serif', fontWeight: 600,
+              color: '#EEDCC8', fontFamily: 'Inter, sans-serif', fontWeight: 600,
               background: 'rgba(196,30,58,0.25)',
               padding: '4px 12px',
               borderRadius: '999px',

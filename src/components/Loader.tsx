@@ -10,7 +10,7 @@ export default function Loader({ isLoading }: Props) {
       {isLoading && (
         <motion.div
           className="fixed inset-0 z-[9999] flex items-center justify-center"
-          style={{ background: '#6B0F1A' }}
+          style={{ background: '#5D0703' }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4, ease }}
         >
@@ -31,7 +31,7 @@ export default function Loader({ isLoading }: Props) {
                   fontSize: '11px',
                   letterSpacing: '0.4em',
                   textTransform: 'uppercase',
-                  color: '#F5F0EB',
+                  color: '#EEDCC8',
                   fontFamily: 'Georgia, serif',
                   fontWeight: 400,
                 }}
@@ -47,7 +47,7 @@ export default function Loader({ isLoading }: Props) {
             >
               <motion.div
                 className="h-full"
-                style={{ background: '#F5F0EB' }}
+                style={{ background: '#EEDCC8' }}
                 initial={{ width: 0 }}
                 animate={{ width: '100%' }}
                 transition={{ duration: 1.3, ease }}

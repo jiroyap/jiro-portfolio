@@ -23,7 +23,7 @@ function Typewriter({ text, active, delay = 0.55, speed = 55 }: { text: string; 
     return () => window.clearTimeout(timer)
   }, [displayed, started, text, speed])
 
-  return <em>{displayed}{!done && <motion.span aria-hidden="true" animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} style={{ display: 'inline-block', width: '2px', height: '0.8em', marginLeft: '0.08em', verticalAlign: '-0.04em', background: '#7A121D' }} />}</em>
+  return <em>{displayed}{!done && <motion.span aria-hidden="true" animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} style={{ display: 'inline-block', width: '2px', height: '0.8em', marginLeft: '0.08em', verticalAlign: '-0.04em', background: '#5D0703' }} />}</em>
 }
 
 export default function About() {
